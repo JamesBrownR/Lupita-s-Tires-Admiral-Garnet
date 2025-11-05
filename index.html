@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lupita's Tires Admiral & Garnet | Professional Tire Services in Tulsa, OK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #C41E3A;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --light-gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #ffffff;
+            --accent-yellow: #FFD700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Top Contact Bar */
+        .top-bar {
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .top-bar a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: var(--primary-red);
+        }
+
+        .phone-number {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--medium-gray) 100%);
+            background-image: url('Lupitas-Tires-Admiral-Garnet.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--text-light);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: #9d1830;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.6);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-light);
+            font-size: 2em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--dark-gray);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            margin: 20px auto 0;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--light-gray);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary-red);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        .service-card p {
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Hours Section */
+        .hours-info {
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            padding: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .hours-column h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: var(--primary-red);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1em;
+        }
+
+        .day {
+            font-weight: 600;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-left: 4px solid var(--primary-red);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--dark-gray);
+        }
+
+        .stars {
+            color: var(--accent-yellow);
+            font-size: 1.2em;
+        }
+
+        .review-body {
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .show-more-btn {
+            display: block;
+            margin: 0 auto;
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            padding: 15px 40px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .show-more-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Map Section */
+        .map-container {
+            width: 100%;
+            height: 500px;
+            margin: 40px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background-color: var(--light-gray);
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            background-color: white;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-red);
+            color: var(--text-light);
+            padding: 15px 40px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background-color: #9d1830;
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-info-card {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-left: 4px solid var(--primary-red);
+        }
+
+        .contact-info-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        .contact-info-card p, .contact-info-card a {
+            font-size: 1.1em;
+            color: var(--text-dark);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .contact-info-card a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Square Integration Section */
+        .square-section {
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .square-button {
+            display: inline-block;
+            background-color: var(--text-light);
+            color: var(--dark-gray);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .square-button:hover {
+            background-color: var(--primary-red);
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-bar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-info {
+                padding: 30px 20px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Contact Bar -->
+    <div class="top-bar">
+        <div class="phone-number">
+            <a href="tel:+19187648581">📞 (918) 764-8581</a>
+        </div>
+        <div>
+            <a href="mailto:lupitastires6@gmail.com">✉️ lupitastires6@gmail.com</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>LUPITA'S TIRES<br>ADMIRAL & GARNET</h1>
+            <p class="hero-subtitle">Professional Tire Services in Tulsa, Oklahoma</p>
+            <a href="#contact" class="cta-button">Get Service Today</a>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Services Section -->
+    <div class="container">
+        <section class="section" id="services">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Tire Sales</h3>
+                    <p>Wide selection of quality tires for all vehicle types at competitive prices.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Tire Installation</h3>
+                    <p>Professional installation and balancing for optimal performance and safety.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Tire Repair</h3>
+                    <p>Expert repair services to extend the life of your tires and keep you safe on the road.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Wheel Alignment</h3>
+                    <p>Precision alignment services to improve handling and tire longevity.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Tire Rotation</h3>
+                    <p>Regular rotation services to ensure even wear and maximum tire life.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Flat Tire Assistance</h3>
+                    <p>Quick and reliable service to get you back on the road safely.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hours Section -->
+        <section class="section">
+            <div class="hours-info">
+                <div class="hours-column">
+                    <h3>Business Hours</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Monday</span><span>8 AM – 7 PM</span></li>
+                        <li><span class="day">Tuesday</span><span>8 AM – 7 PM</span></li>
+                        <li><span class="day">Wednesday</span><span>8 AM – 7 PM</span></li>
+                        <li><span class="day">Thursday</span><span>8 AM – 7 PM</span></li>
+                        <li><span class="day">Friday</span><span>8 AM – 7 PM</span></li>
+                        <li><span class="day">Saturday</span><span>8 AM – 6 PM</span></li>
+                        <li><span class="day">Sunday</span><span>8 AM – 5 PM</span></li>
+                    </ul>
+                </div>
+                <div class="hours-column">
+                    <h3>Location</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">
+                        11714 E Admiral Pl<br>
+                        Tulsa, OK 74116<br>
+                        United States
+                    </p>
+                    <a href="https://www.google.com/maps/place/Lupita's+Tires+admiral+%26+garnet/@36.1603036,-95.84887,17z/data=!3m1!4b1!4m6!3m5!1s0x87b6f3d8406658ad:0xf287c7e8e75299a!8m2!3d36.1603036!4d-95.8462897!16s%2Fg%2F11n15ws_hn?entry=ttu&g_ep=EgoyMDI1MTEwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="cta-button" style="margin-top: 20px;">View on Google Maps</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="section" id="reviews">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-grid" id="reviewsContainer">
+                <!-- Reviews will be populated by JavaScript -->
+            </div>
+            <button class="show-more-btn hidden" id="showMoreBtn" onclick="showMoreReviews()">Show More Reviews</button>
+        </section>
+
+        <!-- Map Section -->
+        <section class="section" id="location">
+            <h2 class="section-title">Find Us</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3221.2568633032515!2d-95.84886998847219!3d36.1603035723214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87b6f3d8406658ad%3A0xf287c7e8e75299a!2sLupita&#39;s%20Tires%20admiral%20%26%20garnet!5e0!3m2!1sen!2sus!4v1762308192592!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 25px; color: var(--dark-gray);">Send Us a Message</h3>
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info-section">
+                    <div class="contact-info-card">
+                        <h3>📞 Phone</h3>
+                        <p><a href="tel:+19187648581">(918) 764-8581</a></p>
+                    </div>
+                    <div class="contact-info-card">
+                        <h3>✉️ Email</h3>
+                        <p><a href="mailto:lupitastires6@gmail.com">lupitastires6@gmail.com</a></p>
+                    </div>
+                    <div class="contact-info-card">
+                        <h3>📍 Address</h3>
+                        <p>11714 E Admiral Pl<br>Tulsa, OK 74116</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Square Integration Section -->
+    <section class="square-section">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--text-light);">Book & Pay Online</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Schedule your appointment and pay securely online</p>
+            <!-- REPLACE 'YOUR_LOCATION_ID' WITH YOUR ACTUAL SQUARE LOCATION ID -->
+            <a href="https://square.link/u/YOUR_LOCATION_ID" target="_blank" class="square-button">Book Appointment</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#services">Services</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#location">Location</a>
+            <a href="#contact">Contact</a>
+            <a href="https://www.google.com/maps/place/Lupita's+Tires+admiral+%26+garnet/@36.1603036,-95.84887,17z/data=!3m1!4b1!4m6!3m5!1s0x87b6f3d8406658ad:0xf287c7e8e75299a!8m2!3d36.1603036!4d-95.8462897!16s%2Fg%2F11n15ws_hn?entry=ttu&g_ep=EgoyMDI1MTEwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank">Google Reviews</a>
+        </div>
+        <p>&copy; 2025 Lupita's Tires Admiral & Garnet. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">Owned and operated by Alex</p>
+    </footer>
+
+    <script>
+        // Reviews data array - easily add more reviews here
+        const reviews = [
+            { name: "Customer 1", rating: 5, body: "" },
+            { name: "Customer 2", rating: 5, body: "" },
+            { name: "Customer 3", rating: 5, body: "" },
+            { name: "Customer 4", rating: 5, body: "" },
+            { name: "Customer 5", rating: 5, body: "" },
+            { name: "Customer 6", rating: 5, body: "" }
+        ];
+
+        let currentlyShowing = 0;
+        const reviewsPerLoad = 6;
+
+        function renderReviews(startIndex, count) {
+            const container = document.getElementById('reviewsContainer');
+            const endIndex = Math.min(startIndex + count, reviews.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const review = reviews[i];
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                
+                const stars = '★'.repeat(review.rating);
+                
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-name">${review.name}</div>
+                        <div class="stars">${stars}</div>
+                    </div>
+                    ${review.body ? `<div class="review-body">${review.body}</div>` : ''}
+                `;
+                
+                container.appendChild(reviewCard);
+            }
+            
+            currentlyShowing = endIndex;
+            updateShowMoreButton();
+        }
+
+        function updateShowMoreButton() {
+            const btn = document.getElementById('showMoreBtn');
+            const remaining = reviews.length - currentlyShowing;
+            
+            if (remaining > 0) {
+                btn.classList.remove('hidden');
+                const nextLoad = Math.min(remaining, reviewsPerLoad);
+                btn.textContent = `Show ${nextLoad} More Review${nextLoad > 1 ? 's' : ''} (Total ${remaining})`;
+            } else {
+                btn.classList.add('hidden');
+            }
+        }
+
+        function showMoreReviews() {
+            renderReviews(currentlyShowing, reviewsPerLoad);
+        }
+
+        // Initial load
+        renderReviews(0, reviewsPerLoad);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 60;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
